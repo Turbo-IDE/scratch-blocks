@@ -728,6 +728,32 @@ Blockly.Connection.prototype.getOutputShape = function() {
   if (this.check_.indexOf('String') !== -1) {
     return Blockly.OUTPUT_SHAPE_SQUARE;
   }
+  // ── PenguinMod type checks ───────────────────────────────────────────
+  if (this.check_.indexOf('Vector') !== -1 || this.check_.indexOf('math_vector') !== -1) {
+    return Blockly.OUTPUT_SHAPE_LEAF;
+  }
+  if (this.check_.indexOf('Object') !== -1 || this.check_.indexOf('math_object') !== -1) {
+    return Blockly.OUTPUT_SHAPE_PLUS;
+  }
+  if (this.check_.indexOf('Target') !== -1 || this.check_.indexOf('Sprite') !== -1) {
+    return Blockly.OUTPUT_SHAPE_OCTAGONAL;
+  }
+  if (this.check_.indexOf('BigInt') !== -1) {
+    return Blockly.OUTPUT_SHAPE_BUMPED;
+  }
+  if (this.check_.indexOf('Symbol') !== -1) {
+    return Blockly.OUTPUT_SHAPE_INDENTED;
+  }
+  if (this.check_.indexOf('Map') !== -1) {
+    return Blockly.OUTPUT_SHAPE_SCRAPPED;
+  }
+  if (this.check_.indexOf('Set') !== -1) {
+    return Blockly.OUTPUT_SHAPE_ARROW;
+  }
+  if (this.check_.indexOf('Date') !== -1) {
+    return Blockly.OUTPUT_SHAPE_TICKET;
+  }
+  // ─────────────────────────────────────────────────────────────────────
   return Blockly.OUTPUT_SHAPE_ROUND;
 };
 

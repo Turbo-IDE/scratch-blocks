@@ -254,6 +254,32 @@ Blockly.OUTPUT_SHAPE_ROUND = 2;
  */
 Blockly.OUTPUT_SHAPE_SQUARE = 3;
 
+// ── PenguinMod output shapes (must match scratch-vm/src/engine/scratch-blocks-constants.js) ──
+
+/** pm: leaf shape (vectors). @const */
+Blockly.OUTPUT_SHAPE_LEAF = 4;
+
+/** pm: plus shape (objects/class instances). @const */
+Blockly.OUTPUT_SHAPE_PLUS = 5;
+
+/** pm: octagonal shape (Scratch targets). @const */
+Blockly.OUTPUT_SHAPE_OCTAGONAL = 6;
+
+/** pm: bumped shape (BigInt). @const */
+Blockly.OUTPUT_SHAPE_BUMPED = 7;
+
+/** pm: indented shape (Symbols). @const */
+Blockly.OUTPUT_SHAPE_INDENTED = 8;
+
+/** pm: scrapped shape (Maps). @const */
+Blockly.OUTPUT_SHAPE_SCRAPPED = 9;
+
+/** pm: arrow shape (Sets). @const */
+Blockly.OUTPUT_SHAPE_ARROW = 10;
+
+/** pm: ticket shape (Dates). @const */
+Blockly.OUTPUT_SHAPE_TICKET = 11;
+
 /**
  * ENUM for categories.
  * @const
