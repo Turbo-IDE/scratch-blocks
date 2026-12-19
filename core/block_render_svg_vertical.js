@@ -387,21 +387,136 @@ Blockly.BlockSvg.INPUT_SHAPE_PLUS =
 /** Width of empty plus input shape. @const */
 Blockly.BlockSvg.INPUT_SHAPE_PLUS_WIDTH = 12 * Blockly.BlockSvg.GRID_UNIT;
 
-// For remaining PM shapes (OCTAGONAL, BUMPED, INDENTED, SCRAPPED, ARROW, TICKET)
-// fall back gracefully to the SQUARE shape until dedicated SVG paths are added.
-// This prevents crashes; blocks render as square reporters instead of custom shapes.
-Blockly.BlockSvg.INPUT_SHAPE_OCTAGONAL = Blockly.BlockSvg.INPUT_SHAPE_SQUARE;
-Blockly.BlockSvg.INPUT_SHAPE_OCTAGONAL_WIDTH = Blockly.BlockSvg.INPUT_SHAPE_SQUARE_WIDTH;
-Blockly.BlockSvg.INPUT_SHAPE_BUMPED = Blockly.BlockSvg.INPUT_SHAPE_ROUND;
-Blockly.BlockSvg.INPUT_SHAPE_BUMPED_WIDTH = Blockly.BlockSvg.INPUT_SHAPE_ROUND_WIDTH;
-Blockly.BlockSvg.INPUT_SHAPE_INDENTED = Blockly.BlockSvg.INPUT_SHAPE_SQUARE;
-Blockly.BlockSvg.INPUT_SHAPE_INDENTED_WIDTH = Blockly.BlockSvg.INPUT_SHAPE_SQUARE_WIDTH;
-Blockly.BlockSvg.INPUT_SHAPE_SCRAPPED = Blockly.BlockSvg.INPUT_SHAPE_SQUARE;
-Blockly.BlockSvg.INPUT_SHAPE_SCRAPPED_WIDTH = Blockly.BlockSvg.INPUT_SHAPE_SQUARE_WIDTH;
+// ── PenguinMod custom input shapes ──────────────────────────────────────────
+// Ported from PenguinMod-Blocks/core/block_render.js CUSTOM_SHAPES
+
+/**
+ * SVG path for an empty octagonal input shape (pm: Scratch targets).
+ * @const
+ */
+Blockly.BlockSvg.INPUT_SHAPE_OCTAGONAL =
+  'M ' + (2 * Blockly.BlockSvg.GRID_UNIT) + ',0 ' +
+  'h ' + (8 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (2 * Blockly.BlockSvg.GRID_UNIT) + ',' + (2 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l 0,' + (4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (-2 * Blockly.BlockSvg.GRID_UNIT) + ',' + (2 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'h ' + (-8 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (-2 * Blockly.BlockSvg.GRID_UNIT) + ',' + (-2 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l 0,' + (-4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (2 * Blockly.BlockSvg.GRID_UNIT) + ',' + (-2 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'z';
+
+/** Width of empty octagonal input shape. @const */
+Blockly.BlockSvg.INPUT_SHAPE_OCTAGONAL_WIDTH = 12 * Blockly.BlockSvg.GRID_UNIT;
+
+/**
+ * SVG path for an empty bumped input shape (pm: BigInt).
+ * @const
+ */
+Blockly.BlockSvg.INPUT_SHAPE_BUMPED =
+  'M ' + (2 * Blockly.BlockSvg.GRID_UNIT) + ',0 ' +
+  'h ' + (8 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'a ' + (1 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (1 * Blockly.BlockSvg.GRID_UNIT) + ' 0 0 1 0 ' + (4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'a ' + (1 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (1 * Blockly.BlockSvg.GRID_UNIT) + ' 0 0 1 0 ' + (4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'h ' + (-8 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'a ' + (1 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (1 * Blockly.BlockSvg.GRID_UNIT) + ' 0 0 1 0 ' + (-4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'a ' + (1 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (1 * Blockly.BlockSvg.GRID_UNIT) + ' 0 0 1 0 ' + (-4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'z';
+
+/** Width of empty bumped input shape. @const */
+Blockly.BlockSvg.INPUT_SHAPE_BUMPED_WIDTH = 12 * Blockly.BlockSvg.GRID_UNIT;
+
+/**
+ * SVG path for an empty indented input shape (pm: Symbols).
+ * @const
+ */
+Blockly.BlockSvg.INPUT_SHAPE_INDENTED =
+  'M ' + (4 * Blockly.BlockSvg.GRID_UNIT) + ',0 ' +
+  'h ' + (4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'h ' + (4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (-4 * Blockly.BlockSvg.GRID_UNIT) + ',' + (4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (4 * Blockly.BlockSvg.GRID_UNIT) + ',' + (4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'h ' + (-4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'h ' + (-4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'h ' + (-4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (4 * Blockly.BlockSvg.GRID_UNIT) + ',' + (-4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (-4 * Blockly.BlockSvg.GRID_UNIT) + ',' + (-4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'z';
+
+/** Width of empty indented input shape. @const */
+Blockly.BlockSvg.INPUT_SHAPE_INDENTED_WIDTH = 12 * Blockly.BlockSvg.GRID_UNIT;
+
+/**
+ * SVG path for an empty scrapped input shape (pm: Maps).
+ * @const
+ */
+Blockly.BlockSvg.INPUT_SHAPE_SCRAPPED =
+  'M ' + (4 * Blockly.BlockSvg.GRID_UNIT) + ',0 ' +
+  'h ' + (4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'h ' + (4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (-1.5 * Blockly.BlockSvg.GRID_UNIT) + ',' + (2.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (-1 * Blockly.BlockSvg.GRID_UNIT) + ',' + (0.25 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (1 * Blockly.BlockSvg.GRID_UNIT) + ',' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'v ' + (1.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (-1 * Blockly.BlockSvg.GRID_UNIT) + ',' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (1 * Blockly.BlockSvg.GRID_UNIT) + ',' + (0.25 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (1.5 * Blockly.BlockSvg.GRID_UNIT) + ',' + (2.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'h ' + (-4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'h ' + (-4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'h ' + (-4 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (1.5 * Blockly.BlockSvg.GRID_UNIT) + ',' + (-2.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (1 * Blockly.BlockSvg.GRID_UNIT) + ',' + (-0.25 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (-1 * Blockly.BlockSvg.GRID_UNIT) + ',' + (-0.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'v ' + (-1.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (1 * Blockly.BlockSvg.GRID_UNIT) + ',' + (-0.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (-1 * Blockly.BlockSvg.GRID_UNIT) + ',' + (-0.25 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'l ' + (-1.5 * Blockly.BlockSvg.GRID_UNIT) + ',' + (-2.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'z';
+
+/** Width of empty scrapped input shape. @const */
+Blockly.BlockSvg.INPUT_SHAPE_SCRAPPED_WIDTH = 12 * Blockly.BlockSvg.GRID_UNIT;
+
+/**
+ * SVG path for an empty arrow input shape (pm: Sets).
+ * @const
+ */
+// Complex path ported from PenguinMod - simplified for now, falls back to square
 Blockly.BlockSvg.INPUT_SHAPE_ARROW = Blockly.BlockSvg.INPUT_SHAPE_SQUARE;
+/** Width of empty arrow input shape. @const */
 Blockly.BlockSvg.INPUT_SHAPE_ARROW_WIDTH = Blockly.BlockSvg.INPUT_SHAPE_SQUARE_WIDTH;
-Blockly.BlockSvg.INPUT_SHAPE_TICKET = Blockly.BlockSvg.INPUT_SHAPE_ROUND;
-Blockly.BlockSvg.INPUT_SHAPE_TICKET_WIDTH = Blockly.BlockSvg.INPUT_SHAPE_ROUND_WIDTH;
+
+/**
+ * SVG path for an empty ticket input shape (pm: Dates).
+ * @const
+ */
+Blockly.BlockSvg.INPUT_SHAPE_TICKET =
+  'm 0 0 ' +
+  'm ' + (3.75 * Blockly.BlockSvg.GRID_UNIT) + ',0 ' +
+  'H ' + (11.5 * Blockly.BlockSvg.GRID_UNIT) + ' z ' +
+  'L ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ',0 ' +
+  'A ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' 0 0 0 0 ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'L 0,' + (2 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'A ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' 0 0 0 ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ',' + (2.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'L ' + (1.75 * Blockly.BlockSvg.GRID_UNIT) + ',' + (2.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'c ' + (1 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (1 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (2.25 * Blockly.BlockSvg.GRID_UNIT) + ' 0 ' + (2.75 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'L ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ',' + (5.25 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'A ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' 0 0 0 0,' + (5.75 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'L 0,' + (7.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'A ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' 0 0 0 ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ',' + (8 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'L ' + (11.5 * Blockly.BlockSvg.GRID_UNIT) + ',' + (8 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'A ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' 0 0 0 ' + (12 * Blockly.BlockSvg.GRID_UNIT) + ',' + (7.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'L ' + (12 * Blockly.BlockSvg.GRID_UNIT) + ',' + (5.75 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'A ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' 0 0 0 ' + (11.5 * Blockly.BlockSvg.GRID_UNIT) + ',' + (5.25 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'L ' + (10.25 * Blockly.BlockSvg.GRID_UNIT) + ',' + (5.25 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'c ' + (-1 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (-0.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (-1 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (-2.25 * Blockly.BlockSvg.GRID_UNIT) + ' 0 ' + (-2.75 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'L ' + (11.5 * Blockly.BlockSvg.GRID_UNIT) + ',' + (2.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'A ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' 0 0 0 ' + (12 * Blockly.BlockSvg.GRID_UNIT) + ',' + (2 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'L ' + (12 * Blockly.BlockSvg.GRID_UNIT) + ',' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' +
+  'A ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' ' + (0.5 * Blockly.BlockSvg.GRID_UNIT) + ' 0 0 0 ' + (11.5 * Blockly.BlockSvg.GRID_UNIT) + ',0 ' +
+  'z';
+
+/** Width of empty ticket input shape. @const */
+Blockly.BlockSvg.INPUT_SHAPE_TICKET_WIDTH = 12 * Blockly.BlockSvg.GRID_UNIT;
 // ──────────────────────────────────────────────────────────────────────────
 
 /**
