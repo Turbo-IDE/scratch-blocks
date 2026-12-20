@@ -627,3 +627,112 @@ Blockly.Blocks['sensing_stageheight'] = {
     });
   }
 };
+
+Blockly.Blocks["sensing_regextest"] = {
+  init: function() {
+    this.jsonInit({
+      "inputsInline": true,
+      "message0": "test regex %2 %3 with text %1",
+      "args0": [
+        {
+          "type": "input_value",
+          "name": "text"
+        },
+        {
+          "type": "input_value",
+          "name": "reg"
+        },
+        {
+          "type": "input_value",
+          "name": "regrule"
+        }
+      ],
+      "category": Blockly.Categories.sensing,
+      "extensions": ["colours_sensing", "output_boolean"]
+    });
+  }
+};
+
+Blockly.Blocks["sensing_thing_has_number"] = {
+  init: function() {
+    this.jsonInit({
+      "inputsInline": true,
+      "message0": "%1 has number?",
+      "args0": [
+        {
+          "type": "input_value",
+          "name": "TEXT1"
+        }
+      ],
+      "category": Blockly.Categories.sensing,
+      "extensions": ["colours_sensing", "output_boolean"]
+    });
+  }
+};
+
+Blockly.Blocks["sensing_getspritewithattrib"] = {
+  init: function() {
+    this.jsonInit({
+      "inputsInline": true,
+      "message0": "get sprite with %1 set to %2",
+      "args0": [
+        {
+          "type": "input_value",
+          "name": "var"
+        },
+        {
+          "type": "input_value",
+          "name": "val"
+        }
+      ],
+      "category": Blockly.Categories.sensing,
+      "extensions": ["colours_sensing", "output_string"]
+    });
+  }
+};
+
+Blockly.Blocks['sensing_isUpperCase'] = {
+  init: function() {
+    this.jsonInit({
+      "message0": 'is character %1 uppercase?',
+      "args0": [
+        {
+          "type": "input_value",
+          "name": "text"
+        }
+      ],
+      "category": Blockly.Categories.sensing,
+      "extensions": ["colours_sensing", "output_boolean"]
+    });
+  }
+};
+
+Blockly.Blocks['sensing_getoperatingsystem'] = {
+  init: function() {
+    this.jsonInit({
+      "message0": "operating system",
+      "category": Blockly.Categories.sensing,
+      "extensions": ["colours_sensing", "output_string"]
+    });
+  }
+};
+
+Blockly.Blocks['sensing_getbrowser'] = {
+  init: function() {
+    this.jsonInit({
+      "message0": "browser",
+      "category": Blockly.Categories.sensing,
+      "extensions": ["colours_sensing", "output_string"]
+    });
+  }
+};
+
+Blockly.Blocks['sensing_geturl'] = {
+  init: function() {
+    this.jsonInit({
+      "message0": "url",
+      "category": Blockly.Categories.sensing,
+      "extensions": ["colours_sensing", "output_string"]
+    });
+  }
+};
