@@ -478,6 +478,106 @@ Blockly.Blocks['operator_and'] = Blockly.ScratchBlocks.defineExtendableOperator(
   prefix: 'OPERAND', separator: 'and', check: 'Boolean', output: 'output_boolean'
 });
 
+Blockly.Blocks['operator_nand'] = {
+  init: function() {
+    this.jsonInit({
+      "message0": "%1 nand %2",
+      "args0": [
+        {
+          "type": "input_value",
+          "name": "OPERAND1",
+          "check": "Boolean"
+        },
+        {
+          "type": "input_value",
+          "name": "OPERAND2",
+          "check": "Boolean"
+        }
+      ],
+      "category": Blockly.Categories.operators,
+      "extensions": ["colours_operators", "output_boolean"]
+    });
+  }
+};
+
+Blockly.Blocks['operator_nor'] = {
+  init: function() {
+    this.jsonInit({
+      "message0": "%1 nor %2",
+      "args0": [
+        {
+          "type": "input_value",
+          "name": "OPERAND1",
+          "check": "Boolean"
+        },
+        {
+          "type": "input_value",
+          "name": "OPERAND2",
+          "check": "Boolean"
+        }
+      ],
+      "category": Blockly.Categories.operators,
+      "extensions": ["colours_operators", "output_boolean"]
+    });
+  }
+};
+
+Blockly.Blocks['operator_xor'] = {
+  init: function() {
+    this.jsonInit({
+      "message0": "%1 xor %2",
+      "args0": [
+        {
+          "type": "input_value",
+          "name": "OPERAND1",
+          "check": "Boolean"
+        },
+        {
+          "type": "input_value",
+          "name": "OPERAND2",
+          "check": "Boolean"
+        }
+      ],
+      "category": Blockly.Categories.operators,
+      "extensions": ["colours_operators", "output_boolean"]
+    });
+  }
+};
+
+Blockly.Blocks['operator_xnor'] = {
+  init: function() {
+    this.jsonInit({
+      "message0": "%1 xnor %2",
+      "args0": [
+        {
+          "type": "input_value",
+          "name": "OPERAND1",
+          "check": "Boolean"
+        },
+        {
+          "type": "input_value",
+          "name": "OPERAND2",
+          "check": "Boolean"
+        }
+      ],
+      "category": Blockly.Categories.operators,
+      "extensions": ["colours_operators", "output_boolean"]
+    });
+  }
+};
+
+Blockly.Blocks['operator_randomBoolean'] = {
+  init: function() {
+    this.jsonInit({
+      "inputsInline": true,
+      "message0": "random",
+      "args0": [],
+      "category": Blockly.Categories.operators,
+      "extensions": ["colours_operators", "output_boolean"]
+    });
+  }
+};
+
 Blockly.Blocks['operator_or'] = Blockly.ScratchBlocks.defineExtendableOperator({
   prefix: 'OPERAND', separator: 'or', check: 'Boolean', output: 'output_boolean'
 });

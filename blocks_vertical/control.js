@@ -103,6 +103,43 @@ Blockly.Blocks['control_repeat'] = {
   }
 };
 
+Blockly.Blocks['control_repeatForSeconds'] = {
+  init: function() {
+    this.jsonInit({
+      "id": "control_repeatForSeconds",
+      "message0": "repeat for %1 seconds",
+      "message1": "%1",
+      "message2": "%1",
+      "lastDummyAlign2": "RIGHT",
+      "args0": [
+        {
+          "type": "input_value",
+          "name": "TIMES"
+        }
+      ],
+      "args1": [
+        {
+          "type": "input_statement",
+          "check": "normal",
+          "name": "SUBSTACK"
+        }
+      ],
+      "args2": [
+        {
+          "type": "field_image",
+          "src": Blockly.mainWorkspace.options.pathToMedia + "repeat.svg",
+          "width": 24,
+          "height": 24,
+          "alt": "⤴",
+          "flip_rtl": true
+        }
+      ],
+      "category": Blockly.Categories.control,
+      "extensions": ["colours_control", "shape_statement"]
+    });
+  }
+};
+
 Blockly.Blocks['control_if'] = {
   /**
    * Block for if-then.
@@ -240,6 +277,18 @@ Blockly.Blocks['control_wait'] = {
           "name": "DURATION"
         }
       ],
+      "category": Blockly.Categories.control,
+      "extensions": ["colours_control", "shape_statement"]
+    });
+  }
+};
+
+Blockly.Blocks['control_waittick'] = {
+  init: function() {
+    this.jsonInit({
+      "id": "control_waittick",
+      "message0": "wait until next tick",
+      "args0": [],
       "category": Blockly.Categories.control,
       "extensions": ["colours_control", "shape_statement"]
     });
@@ -456,6 +505,26 @@ Blockly.Blocks['control_delete_this_clone'] = {
   }
 };
 
+Blockly.Blocks['control_inline_stack_output'] = {
+  init: function() {
+    this.jsonInit({
+      "message0": "inline block",
+      "message1": "%1",
+      "args1": [
+        {
+          "type": "input_statement",
+          "check": "normal",
+          "name": "SUBSTACK"
+        }
+      ],
+      "category": Blockly.Categories.control,
+      "output": null,
+      "outputShape": Blockly.OUTPUT_SHAPE_SQUARE,
+      "extensions": ["colours_control"]
+    });
+  }
+};
+
 Blockly.Blocks['control_get_counter'] = {
   /**
    * Block to get the counter value. This is an obsolete block that is
@@ -480,6 +549,32 @@ Blockly.Blocks['control_incr_counter'] = {
   init: function() {
     this.jsonInit({
       "message0": Blockly.Msg.CONTROL_INCRCOUNTER,
+      "category": Blockly.Categories.control,
+      "extensions": ["colours_control", "shape_statement"]
+    });
+  }
+};
+
+Blockly.Blocks['control_decr_counter'] = {
+  init: function() {
+    this.jsonInit({
+      "message0": "decrement counter",
+      "category": Blockly.Categories.control,
+      "extensions": ["colours_control", "shape_statement"]
+    });
+  }
+};
+
+Blockly.Blocks['control_set_counter'] = {
+  init: function() {
+    this.jsonInit({
+      "message0": "set counter to %1",
+      "args0": [
+        {
+          "type": "input_value",
+          "name": "VALUE"
+        }
+      ],
       "category": Blockly.Categories.control,
       "extensions": ["colours_control", "shape_statement"]
     });
