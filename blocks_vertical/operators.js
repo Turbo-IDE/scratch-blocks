@@ -430,6 +430,26 @@ Blockly.Blocks['operator_equals'] = {
   }
 };
 
+Blockly.Blocks['operator_notequal'] = {
+  init: function() {
+    this.jsonInit({
+      "message0": "%1 ≠ %2",
+      "args0": [
+        {
+          "type": "input_value",
+          "name": "OPERAND1"
+        },
+        {
+          "type": "input_value",
+          "name": "OPERAND2"
+        }
+      ],
+      "category": Blockly.Categories.operators,
+      "extensions": ["colours_operators", "output_boolean"]
+    });
+  }
+};
+
 Blockly.Blocks['operator_gt'] = {
   /**
    * Block for greater than comparator.
@@ -731,6 +751,56 @@ Blockly.Blocks['operator_mathop'] = {
         {
           "type": "input_value",
           "name": "NUM"
+        }
+      ],
+      "category": Blockly.Categories.operators,
+      "extensions": ["colours_operators", "output_number"]
+    });
+  }
+};
+
+Blockly.Blocks['operator_lerpFunc'] = {
+  init: function() {
+    this.jsonInit({
+      "inputsInline": true,
+      "message0": "interpolate %1 to %2 by %3",
+      "args0": [
+        {
+          "type": "input_value",
+          "name": "ONE"
+        },
+        {
+          "type": "input_value",
+          "name": "TWO"
+        },
+        {
+          "type": "input_value",
+          "name": "AMOUNT"
+        }
+      ],
+      "category": Blockly.Categories.operators,
+      "extensions": ["colours_operators", "output_number"]
+    });
+  }
+};
+
+Blockly.Blocks['operator_constrainnumber'] = {
+  init: function() {
+    this.jsonInit({
+      "inputsInline": true,
+      "message0": "constrain %1 min %2 max %3",
+      "args0": [
+        {
+          "type": "input_value",
+          "name": "inp"
+        },
+        {
+          "type": "input_value",
+          "name": "min"
+        },
+        {
+          "type": "input_value",
+          "name": "max"
         }
       ],
       "category": Blockly.Categories.operators,
