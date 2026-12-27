@@ -407,3 +407,9 @@ Blockly.Msg.NEW_BROADCAST_MESSAGE = 'New message';
 Blockly.Msg.NEW_BROADCAST_MESSAGE_TITLE = 'New message name:';
 Blockly.Msg.BROADCAST_MODAL_TITLE = 'New Message';
 Blockly.Msg.DEFAULT_BROADCAST_MESSAGE_NAME = 'message1';
+
+// PenguinMod default blocks
+Blockly.Msg.SENSING_ADDTOCLIPBOARD = 'add %1 to clipboard';
+Blockly.Msg.SENSING_CLIPBOARDITEM = 'clipboard item';
+Blockly.Msg.OPERATORS_ADVLOG = 'log %1 %2';
+Blockly.Msg.OPERATORS_LETTERSFROMTOIN = 'letters from %1 to %2 in %3';
